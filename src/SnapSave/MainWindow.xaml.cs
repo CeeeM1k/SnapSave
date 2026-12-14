@@ -187,7 +187,7 @@ public partial class MainWindow : Window
 
     // ---------- hotkey recording ----------
 
-    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    protected override void OnPreviewKeyDown(System.Windows.Input.KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
         if (!_isRecording) return;
