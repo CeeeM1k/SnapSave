@@ -72,7 +72,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            var icon = new System.Drawing.Icon(SystemIcons.Application);
+            var icon = SystemIcons.Application;
             _tray = new WinForms.NotifyIcon
             {
                 Icon = icon,
@@ -124,7 +124,7 @@ public partial class MainWindow : Window
             StatusText.Text = "Не удалось зарегистрировать горячую клавишу — возможно, она занята другой программой.";
     }
 
-    private nint WndProc(nint hwnd, uint msg, nint wParam, nint lParam, ref bool handled)
+    private nint WndProc(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
     {
         if (msg == WmHotkey && wParam == HotkeyId)
         {
@@ -300,7 +300,7 @@ public partial class MainWindow : Window
     private void FormatToggle_Checked(object sender, RoutedEventArgs e)
     {
         if (_settings == null) return;
-        _settings.Format = (sender as System.Windows.Controls.ToggleButton)?.Content?.ToString() ?? "PNG";
+        _settings.Format = (sender as System.Windows.Controls.Primitives.ToggleButton)?.Content?.ToString() ?? "PNG";
         _settings.Save();
     }
 
