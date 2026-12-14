@@ -1,0 +1,172 @@
+<Window x:Class="SnapSave.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SnapSave"
+        Width="560" Height="700"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+        <Storyboard x:Key="PulseStoryboard" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="RecordRing" Storyboard.TargetProperty="Opacity"
+                             From="0.15" To="0.9" Duration="0:0:0.6"/>
+        </Storyboard>
+    </Window.Resources>
+
+    <Border CornerRadius="16" Background="{StaticResource WindowBg}"
+            BorderBrush="{StaticResource CardBorder}" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="24" ShadowDepth="4" Opacity="0.5"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ================= Title bar ================= -->
+            <Grid Grid.Row="0" x:Name="TitleBar" Background="Transparent" Height="56" Margin="18,14,14,0"
+                  MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="34" Height="34" CornerRadius="10" Background="{StaticResource AccentBrush}">
+                        <Path Fill="White" Stretch="Uniform" Margin="6" FillRule="EvenOdd"
+                              Data="M2,7 L6.4,7 L8.3,4.4 L15.7,4.4 L17.6,7 L22,7 A2,2 0 0 1 24,9 L24,20 A2,2 0 0 1 22,22 L2,22 A2,2 0 0 1 0,20 L0,9 A2,2 0 0 1 2,7 Z M12,9.8 A4.4,4.4 0 1 0 12,18.6 A4.4,4.4 0 1 0 12,9.8 Z"/>
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="SnapSave" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock Text="автосохранение скриншотов" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button x:Name="MinimizeButton" Style="{StaticResource TitleBarButton}" Content="&#x2013;" Click="MinimizeButton_Click"/>
+                    <Button x:Name="CloseButton" Style="{StaticResource CloseButton}" Content="&#x2715;" Click="CloseButton_Click" Margin="4,0,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- ================= Body ================= -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="18,10,18,0" Margin="0,8,0,0">
+                <StackPanel>
+
+                    <!-- Hotkey -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="ГОРЯЧАЯ КЛАВИША" Style="{StaticResource SectionTitle}"/>
+                            <Grid x:Name="HotkeyGrid" Background="Transparent" MouseLeftButtonDown="HotkeyGrid_Click" Cursor="Hand">
+                                <Border x:Name="RecordBox" Height="52" CornerRadius="10"
+                                        Background="{StaticResource InputBg}"
+                                        BorderBrush="{StaticResource InputBorder}" BorderThickness="1.5">
+                                    <TextBlock x:Name="RecordText" Text="Ctrl + Shift + S" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimary}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border x:Name="RecordRing" CornerRadius="11" BorderBrush="{StaticResource AccentBrush}"
+                                        BorderThickness="2" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False"/>
+                            </Grid>
+                            <TextBlock x:Name="RecordHint" Style="{StaticResource HintText}"
+                                       Text="Нажмите на поле и введите нужное сочетание клавиш (Esc — отмена)."/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Save folder -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="КУДА СОХРАНЯТЬ" Style="{StaticResource SectionTitle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="FolderDisplay" Height="40" CornerRadius="10" Cursor="Hand"
+                                        MouseLeftButtonDown="FolderDisplay_Click"
+                                        Background="{StaticResource InputBg}"
+                                        BorderBrush="{StaticResource InputBorder}" BorderThickness="1">
+                                    <TextBlock x:Name="FolderText" Margin="14,0" FontSize="13"
+                                               Foreground="{StaticResource TextPrimary}"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </Border>
+                                <Button x:Name="BrowseButton" Grid.Column="1" Style="{StaticResource GhostButton}"
+                                        Content="Обзор…" Width="92" Margin="10,0,0,0" Click="BrowseButton_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Format -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="ФОРМАТ ФАЙЛА" Style="{StaticResource SectionTitle}"/>
+                            <Border Background="{StaticResource InputBg}" CornerRadius="11" Padding="3"
+                                    BorderBrush="{StaticResource InputBorder}" BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ToggleButton x:Name="PngToggle" Grid.Column="0" Style="{StaticResource FormatToggle}"
+                                                  Content="PNG" Checked="FormatToggle_Checked"/>
+                                    <ToggleButton x:Name="JpgToggle" Grid.Column="1" Style="{StaticResource FormatToggle}"
+                                                  Content="JPG" Checked="FormatToggle_Checked"/>
+                                    <ToggleButton x:Name="BmpToggle" Grid.Column="2" Style="{StaticResource FormatToggle}"
+                                                  Content="BMP" Checked="FormatToggle_Checked"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Style="{StaticResource HintText}"
+                                       Text="PNG — без потерь, JPG — компактный, BMP — без сжатия."/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Notifications -->
+                    <Border Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Уведомления" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimary}"/>
+                                <TextBlock Text="Показывать всплывающее уведомление Windows после сохранения"
+                                           FontSize="12" Foreground="{StaticResource TextMuted}"
+                                           Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <CheckBox x:Name="NotifySwitch" Grid.Column="1" Style="{StaticResource SwitchStyle}"
+                                      VerticalAlignment="Center" Checked="NotifySwitch_Changed" Unchecked="NotifySwitch_Changed"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Actions -->
+                    <Grid Margin="0,4,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="CaptureButton" Style="{StaticResource PrimaryButton}"
+                                Content="Сделать скриншот сейчас" Click="CaptureButton_Click"/>
+                        <Button x:Name="OpenFolderButton" Grid.Column="1" Style="{StaticResource GhostButton}"
+                                Content="Открыть папку" Width="130" Margin="12,0,0,0" Click="OpenFolderButton_Click"/>
+                    </Grid>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ================= Status bar ================= -->
+            <Border Grid.Row="2" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,1,0,0" Padding="20,10">
+                <TextBlock x:Name="StatusText" FontSize="12" Foreground="{StaticResource TextMuted}" Text="Загрузка…"/>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

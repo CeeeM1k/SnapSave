@@ -1,0 +1,17 @@
+# Build results
+bin/
+obj/
+publish/
+publish-*/
+
+# IDE / OS
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+
+# Test outputs
+src/**/Assets/*.png
+!docs/*.png
