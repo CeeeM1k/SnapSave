@@ -7,7 +7,7 @@ namespace SnapSave;
 public class AppSettings
 {
     public uint Modifiers { get; set; } = NativeMethods.MOD_CONTROL | NativeMethods.MOD_SHIFT;
-    public uint VirtualKey { get; set; } = 0x53; // 'S'
+    public uint VirtualKey { get; set; } = 0x2C; // VK_SNAPSHOT (PrintScreen)
     public string SaveFolder { get; set; } = DefaultFolder;
     public string Format { get; set; } = "PNG";
     public bool ShowNotifications { get; set; } = true;

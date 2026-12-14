@@ -182,7 +182,9 @@ public partial class MainWindow : Window
 
     private void UpdateHotkeyDisplay()
     {
-        RecordText.Text = ModifiersToText(_settings.Modifiers) + " + " + KeyToText(_settings.VirtualKey);
+        var mods = ModifiersToText(_settings.Modifiers);
+        var key = KeyToText(_settings.VirtualKey);
+        RecordText.Text = mods.Length > 0 ? mods + " + " + key : key;
     }
 
     // ---------- hotkey recording ----------
@@ -208,11 +210,7 @@ public partial class MainWindow : Window
             return;
 
         var modifiers = MapModifiers(Keyboard.Modifiers);
-        if (modifiers == 0)
-        {
-            StatusText.Text = "Добавьте модификатор: Ctrl, Alt, Shift или Win";
-            return;
-        }
+        // одиночные клавиши (F11, PrintScreen и т.п.) тоже разрешены
 
         _settings.Modifiers = modifiers;
         _settings.VirtualKey = (uint)KeyInterop.VirtualKeyFromKey(key);
@@ -300,7 +298,7 @@ public partial class MainWindow : Window
     private void FormatToggle_Checked(object sender, RoutedEventArgs e)
     {
         if (_settings == null) return;
-        _settings.Format = (sender as System.Windows.Controls.Primitives.ToggleButton)?.Content?.ToString() ?? "PNG";
+        _settings.Format = (sender as System.Windows.Controls.RadioButton)?.Content?.ToString() ?? "PNG";
         _settings.Save();
     }
 

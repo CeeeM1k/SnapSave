@@ -188,8 +188,8 @@
             </Setter>
         </Style>
 
-        <!-- ============ Format segmented toggle ============ -->
-        <Style x:Key="FormatToggle" TargetType="ToggleButton">
+        <!-- ============ Format segmented radio ============ -->
+        <Style x:Key="FormatToggle" TargetType="RadioButton">
             <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -197,7 +197,7 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ToggleButton">
+                    <ControlTemplate TargetType="RadioButton">
                         <Border x:Name="Bd" CornerRadius="9" Background="Transparent">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>

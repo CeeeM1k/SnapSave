@@ -69,7 +69,7 @@
                                 <Border x:Name="RecordBox" Height="52" CornerRadius="10"
                                         Background="{StaticResource InputBg}"
                                         BorderBrush="{StaticResource InputBorder}" BorderThickness="1.5">
-                                    <TextBlock x:Name="RecordText" Text="Ctrl + Shift + S" FontSize="15" FontWeight="SemiBold"
+                                    <TextBlock x:Name="RecordText" Text="PrintScreen" FontSize="15" FontWeight="SemiBold"
                                                Foreground="{StaticResource TextPrimary}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
@@ -116,12 +116,12 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <ToggleButton x:Name="PngToggle" Grid.Column="0" Style="{StaticResource FormatToggle}"
-                                                  Content="PNG" Checked="FormatToggle_Checked"/>
-                                    <ToggleButton x:Name="JpgToggle" Grid.Column="1" Style="{StaticResource FormatToggle}"
-                                                  Content="JPG" Checked="FormatToggle_Checked"/>
-                                    <ToggleButton x:Name="BmpToggle" Grid.Column="2" Style="{StaticResource FormatToggle}"
-                                                  Content="BMP" Checked="FormatToggle_Checked"/>
+                                    <RadioButton x:Name="PngToggle" Grid.Column="0" Style="{StaticResource FormatToggle}"
+                                                  GroupName="Format" Content="PNG" Checked="FormatToggle_Checked"/>
+                                    <RadioButton x:Name="JpgToggle" Grid.Column="1" Style="{StaticResource FormatToggle}"
+                                                  GroupName="Format" Content="JPG" Checked="FormatToggle_Checked"/>
+                                    <RadioButton x:Name="BmpToggle" Grid.Column="2" Style="{StaticResource FormatToggle}"
+                                                  GroupName="Format" Content="BMP" Checked="FormatToggle_Checked"/>
                                 </Grid>
                             </Border>
                             <TextBlock Style="{StaticResource HintText}"
